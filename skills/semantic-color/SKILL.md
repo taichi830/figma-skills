@@ -13,7 +13,7 @@ description: Figma Variablesで色を選ぶ、追加する、命名するとき�
 |---|---|---|
 | Primitive | 色そのもの | `blue/600` |
 | Semantic | コンポーネントをまたいで使う色の役割 | `background/action` |
-| Component | 特定のコンポーネントだけで独立して管理する色 | `pagingTab/background` |
+| Component | 特定のコンポーネントだけで独立して管理する色 | `pagingTab/background/neutral` |
 
 SemanticはPrimitiveを参照する。Componentは、共通の役割へ追従させる場合はSemanticを、固有に管理する場合はPrimitiveを参照する。レイヤーにはSemanticかComponentを適用する。
 
@@ -30,7 +30,7 @@ ComponentがSemanticと常に同じ役割なら、Componentを増やさずSemant
 |---|---|
 | カードとページングタブに共通の控えめな背景色を使いたい | `background/neutral/subtle` |
 | 選択中のタブを背景色で区別したい | `background/neutral/selected` |
-| カードには影響させず、ページングタブ全体の背景だけ調整したい | `pagingTab/background` |
+| カードには影響させず、ページングタブ全体の背景だけ調整したい | `pagingTab/background/neutral` |
 | 保存ボタンで操作を促したい | `background/action` |
 | 保存に失敗したことを文字で伝えたい | `text/negative` |
 
@@ -42,16 +42,22 @@ ComponentがSemanticと常に同じ役割なら、Componentを増やさずSemant
 
 Semanticは `type/role[/emphasis][/state]`。対象・役割・強調度・状態の順に並べる。強調度と状態は必要な場合だけ付け、`default` や `normal` で埋めない。
 
+Componentは `component[/part]/type/role[/emphasis][/state]`。先頭にコンポーネント名と、必要なら部位を置き、その後はSemanticと同じ語彙・順序を使う。コンポーネント名や部位はType・Roleの代わりにしない。
+
 | 要素 | 選び方 |
 |---|---|
-| Type：何に使う？ | `background` 背景・塗り、`text` 文字、`icon` アイコン、`border` 枠線・区切り線、`overlay` スクリム・マスク |
+| Type：何に使う？ | `background` 背景・塗り、`text` 文字、`icon` アイコン、`border` 枠線・区切り線、`overlay` スクリム・マスク、`shadow` 影の色 |
 | Role：何を伝える？ | `neutral` 通常、`brand` ブランド、`action` 操作の誘導、`accent` 情報の強調、`info` 案内、`positive` 成功、`negative` 失敗、`warning` 注意、`destructive` 損失を伴う操作、`inverse` 通常の明暗を反転した表現 |
 | Emphasis：どの程度強調する？ | 文字・アイコンは `primary`（主情報）、`secondary`（補足）、`tertiary`（補助）。それ以外は `strong`（強め）、`subtle`（控えめ） |
 | State：どんな状態？ | `pressed` 押下中、`disabled` 操作不可、`selected` 選択済み、`focused` フォーカス中 |
 
 Typeは色を適用する対象。ボタンやカードの名前はSemanticに入れない。削除ボタンは `destructive`、削除の失敗は `negative`、削除前の注意は `warning` と、伝える意味で分ける。
 
-例：本文は `text/neutral/primary`、補足説明は `text/neutral/secondary`、押下中の背景は `background/action/pressed`。
+Semanticの例：本文は `text/neutral/primary`、補足説明は `text/neutral/secondary`、押下中の背景は `background/action/pressed`。
+
+Componentの例：選択中タブの背景は `pagingTab/background/inverse/selected`、画像入力の追加アイコンは `pictureInput/add/icon/neutral/secondary`、ツールバーボタンの影は `toolbarButton/shadow/neutral/subtle`。
+
+`button/primary/background`のように、variant名とTypeの順序が混ざる命名は避ける。操作を促すボタン背景なら `button/background/action` のように役割で表す。
 
 ## 4. Mode：Light / Darkをどう扱うか
 
