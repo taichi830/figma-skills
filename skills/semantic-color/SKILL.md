@@ -13,15 +13,18 @@ description: Figma Variablesで色を選ぶ、追加する、命名するとき�
 |---|---|---|
 | Primitive | 色そのもの | `blue/600` |
 | Semantic | コンポーネントをまたいで使う色の役割 | `background/action` |
-| Component | 特定のコンポーネントだけで管理する色 | `pagingTab/background` |
+| Component | 特定のコンポーネントだけで独立して管理する色 | `pagingTab/background` |
 
-Figmaでは、SemanticはPrimitiveを参照し、Componentは原則Semanticを参照する。レイヤーにはSemanticかComponentを適用する。
+SemanticはPrimitiveを参照する。Componentは、共通の役割へ追従させる場合はSemanticを、固有に管理する場合はPrimitiveを参照する。レイヤーにはSemanticかComponentを適用する。
+
+ComponentがSemanticと常に同じ役割なら、Componentを増やさずSemanticを直接使う。Componentを作るのは、ほかの利用箇所から切り離して変更できることに意味がある場合だけにする。
 
 ## 2. Usage：どの色を使うか
 
-1. 同じ役割の色がすでにある → **既存のトークンを使う**。
-2. 既存の色では表せない共通の役割がある → **Semanticを追加する**。
-3. 特定のコンポーネントだけ色を独立して管理したい → **Componentを追加する**。
+1. 同じ役割の色がすでにある → **既存のSemanticまたはComponentを使う**。
+2. 既存の色では表せない共通の役割がある → **Semanticを追加し、Primitiveを参照する**。
+3. 特定のコンポーネントだけ色を独立して管理したい → **Componentを追加し、Primitiveを参照する**。
+4. Component固有の名前を保ちつつ共通の役割へ追従させたい → **ComponentからSemanticを参照する**。ただし、独立した変更可能性が不要ならSemanticを直接使う。
 
 | シナリオ | トークンの例 |
 |---|---|
@@ -32,6 +35,8 @@ Figmaでは、SemanticはPrimitiveを参照し、Componentは原則Semanticを�
 | 保存に失敗したことを文字で伝えたい | `text/negative` |
 
 ページングタブだからという理由だけで専用色は作らない。ほかと切り離して調整する必要が生じたときに作る。
+
+同じ色値という理由だけで、役割の違うSemanticを参照しない。たとえばタブの選択背景を文字用のSemanticへ接続せず、独立管理ならComponentからPrimitiveを、共通の背景役割なら適切な`background/*`を参照する。
 
 ## 3. Naming：どう名前を付けるか
 
