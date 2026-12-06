@@ -28,7 +28,7 @@ ComponentがSemanticと常に同じ役割なら、Componentを増やさずSemant
 
 | シナリオ | トークンの例 |
 |---|---|
-| カードとページングタブに共通の控えめな背景色を使いたい | `background/neutral/subtle` |
+| カードとページングタブに共通の補足領域の背景色を使いたい | `background/neutral/secondary` |
 | 選択中のタブを背景色で区別したい | `background/neutral/selected` |
 | カードには影響させず、ページングタブ全体の背景だけ調整したい | `pagingTab/background/neutral` |
 | 保存ボタンで操作を促したい | `background/action` |
@@ -40,16 +40,18 @@ ComponentがSemanticと常に同じ役割なら、Componentを増やさずSemant
 
 ## 3. Naming：どう名前を付けるか
 
-Semanticは `type/role[/emphasis][/state]`。対象・役割・強調度・状態の順に並べる。強調度と状態は必要な場合だけ付け、`default` や `normal` で埋めない。
+Semanticは `type/role[/hierarchy][/state]`。対象・役割・情報階層・状態の順に並べる。階層と状態は必要な場合だけ付け、`default` や `normal` で埋めない。
 
-Componentは `component[/part]/type/role[/emphasis][/state]`。先頭にコンポーネント名と、必要なら部位を置き、その後はSemanticと同じ語彙・順序を使う。コンポーネント名や部位はType・Roleの代わりにしない。
+Componentは `component[/part]/type/role[/hierarchy][/state]`。先頭にコンポーネント名と、必要なら部位を置き、その後はSemanticと同じ語彙・順序を使う。コンポーネント名や部位はType・Roleの代わりにしない。
 
 | 要素 | 選び方 |
 |---|---|
 | Type：何に使う？ | `background` 背景・塗り、`text` 文字、`icon` アイコン、`border` 枠線・区切り線、`overlay` スクリム・マスク、`shadow` 影の色 |
 | Role：なぜこの色にする？ | `neutral` 特別な意味を持たない通常表示、`brand` ブランドらしさ、`action` 操作の誘導、`accent` 状態や操作を伴わない注目、`info` 情報・案内、`positive` 成功・完了、`negative` エラー・失敗、`warning` 問題が起きる可能性への注意、`destructive` 損失を伴う操作 |
-| Emphasis：どの程度強調する？ | 文字・アイコンは `primary`（主情報）、`secondary`（補足）、`tertiary`（補助）。それ以外は `strong`（強め）、`subtle`（控えめ） |
+| Hierarchy：情報の優先度は？ | `primary`（主情報）、`secondary`（補足）、`tertiary`（補助） |
 | State：どんな状態？ | `disabled` 操作不可、`selected` 選択済み |
+
+Hierarchyは、同じTypeとRoleの中で情報の優先度を区別するときに使う。たとえば本文や主要なアイコンは `primary`、説明文や補足領域は `secondary`、時刻などの付随情報は `tertiary`。部位や状態だけで用途が分かる場合は、階層を省略する。
 
 Typeは色を適用する対象。ボタンやカードの名前はSemanticに入れない。削除ボタンは `destructive`、削除の失敗は `negative`、削除前の注意は `warning` と、伝える意味で分ける。
 
@@ -62,11 +64,11 @@ Roleは「ユーザーに何を理解・実行してほしいか」で選ぶ。�
 5. 状態や操作を伴わず注目させる → `accent`
 6. どれにも当てはまらない → `neutral`
 
-`inverse`はRoleに使わない。明暗の反転は色の意味ではなく背景との組み合わせなので、Mode、Primitiveの参照先、Emphasisでコントラストを作る。たとえば黒い選択背景は `background/neutral/strong/selected`、その上の文字は `text/neutral/primary/selected` とする。
+`inverse`はRoleに使わない。明暗の反転は色の意味ではなく背景との組み合わせなので、ModeごとのPrimitiveの参照先でコントラストを確保する。たとえば選択中の背景は `background/neutral/selected`、その上の主情報の文字は `text/neutral/primary/selected` とする。
 
 Semanticの例：本文は `text/neutral/primary`、補足説明は `text/neutral/secondary`、選択中の背景は `background/neutral/selected`。
 
-Componentの例：選択中タブの背景は `pagingTab/background/neutral/strong/selected`、画像入力の追加アイコンは `pictureInput/add/icon/neutral/secondary`、ツールバーボタンの影は `toolbarButton/shadow/neutral/subtle`。
+Componentの例：選択中タブの背景は `tab/background/neutral/selected`、画像入力の追加アイコンは `pictureInput/add/icon/neutral/secondary`、ツールバーボタンの影は `toolbarButton/shadow/neutral`。
 
 `button/primary/background`のように、variant名とTypeの順序が混ざる命名は避ける。操作を促すボタン背景なら `button/background/action` のように役割で表す。
 
