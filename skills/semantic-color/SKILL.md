@@ -49,7 +49,7 @@ Componentは `component[/part]/type/role[/emphasis][/state]`。先頭にコン�
 | Type：何に使う？ | `background` 背景・塗り、`text` 文字、`icon` アイコン、`border` 枠線・区切り線、`overlay` スクリム・マスク、`shadow` 影の色 |
 | Role：なぜこの色にする？ | `neutral` 特別な意味を持たない通常表示、`brand` ブランドらしさ、`action` 操作の誘導、`accent` 状態や操作を伴わない注目、`info` 情報・案内、`positive` 成功・完了、`negative` エラー・失敗、`warning` 問題が起きる可能性への注意、`destructive` 損失を伴う操作 |
 | Emphasis：どの程度強調する？ | 文字・アイコンは `primary`（主情報）、`secondary`（補足）、`tertiary`（補助）。それ以外は `strong`（強め）、`subtle`（控えめ） |
-| State：どんな状態？ | `pressed` 押下中、`disabled` 操作不可、`selected` 選択済み、`focused` フォーカス中 |
+| State：どんな状態？ | `disabled` 操作不可、`selected` 選択済み |
 
 Typeは色を適用する対象。ボタンやカードの名前はSemanticに入れない。削除ボタンは `destructive`、削除の失敗は `negative`、削除前の注意は `warning` と、伝える意味で分ける。
 
@@ -64,7 +64,7 @@ Roleは「ユーザーに何を理解・実行してほしいか」で選ぶ。�
 
 `inverse`はRoleに使わない。明暗の反転は色の意味ではなく背景との組み合わせなので、Mode、Primitiveの参照先、Emphasisでコントラストを作る。たとえば黒い選択背景は `background/neutral/strong/selected`、その上の文字は `text/neutral/primary/selected` とする。
 
-Semanticの例：本文は `text/neutral/primary`、補足説明は `text/neutral/secondary`、押下中の背景は `background/action/pressed`。
+Semanticの例：本文は `text/neutral/primary`、補足説明は `text/neutral/secondary`、選択中の背景は `background/neutral/selected`。
 
 Componentの例：選択中タブの背景は `pagingTab/background/neutral/strong/selected`、画像入力の追加アイコンは `pictureInput/add/icon/neutral/secondary`、ツールバーボタンの影は `toolbarButton/shadow/neutral/subtle`。
 
