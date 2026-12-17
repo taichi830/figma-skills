@@ -1,6 +1,6 @@
 ---
 name: resilient-layout
-description: Figmaで画面やコンポーネントを組むときに使う。SwiftUIやJetpack Composeなどの宣言的UIを前提にAuto Layoutを組み、画面サイズや文言・項目数が変わっても崩れないかを確認する。
+description: Figmaで画面やコンポーネントを組むときに使う。Auto Layoutで並びと伸び方を決め、画面サイズや文言・項目数が変わっても崩れないかを確認する。
 ---
 
 # 崩れにくい画面を組む
@@ -31,27 +31,18 @@ description: Figmaで画面やコンポーネントを組むときに使う。Sw
 - **窮屈・空きすぎる** → アイコンなど必要な部分だけ固定する。列や本文に最小・最大幅が必要なら設定し、収まらない場合の折り返しや縦積みを用意する。
 - **位置がずれる** → 手で置いた座標を、親の余白・間隔・揃えに置き換える。絶対配置はバッジなど意図して重ねる要素だけにする。
 
-## 実装に渡せるAuto Layoutか確かめる
+## 座標を決めずに組む
 
-**その画面を、座標を渡さずに「縦・横・重ねる・スクロール」の組み合わせで説明できるか**を見る。通常の要素はAuto Layout内に置き、並び・余白・間隔は親が決める。重ねるのはバッジやオーバーレイなど、親のどこに揃えるか説明できる要素に限る。
+画面の構造を **縦に並べる・横に並べる・重ねる・スクロールする** の組み合わせで考える。
 
-| Figmaで決めること | SwiftUI / Jetpack Composeでの組み方の例 |
-| --- | --- |
-| 横／縦に並べる。間隔と余白は親に持たせる | `HStack`・`VStack` / `Row`・`Column` |
-| 複数要素を同じ親の端・中央などに揃えて重ねる | `ZStack`・`overlay` / `Box` |
-| 親が渡した幅を使う・兄弟の残り幅を使う | `frame(maxWidth: .infinity)` や `layoutPriority` / `fillMaxWidth` や `weight`。全幅と残り幅を区別する。 |
-| 内容が増えたら縦に伸びる。スクロール範囲は別にする | テキストの自然な折り返し＋`ScrollView` / テキストの自然な折り返し＋`LazyColumn` など。 |
-| 狭いときだけ折り返す・縦積みにする | 折り返しならSwiftUI側のレイアウトを明示し、Composeなら `FlowRow` など。横から縦へ切り替えるなら、切り替える条件と両方の見本を残す。 |
-
-設定を機械的に1対1で置換しない。どの要素が余った幅を取り、足りなくなったらどれが折り返し、どこをスクロールするかを引き継ぐ。
-
-> 例：横並びのカード。アイコンは固定、本文は残り幅を使う。長文は折り返してカードを縦に伸ばす。本文とアイコンの位置は親が揃え、画面幅ごとに手で座標を直さない。
+- 並び順・余白・間隔は親フレームが持つ。幅を広げたときに誰が余りを受け取り、狭めたときに誰が折り返すかを設定する。
+- 通常の要素はAuto Layoutの並びに含める。バッジなど重ねる要素だけ、親の左上・右上・中央など、基準になる位置を決める。
+- 幅で構造が変わるときは、両方の見本と切り替わる条件をFigmaに残す。例：入力欄とボタンが横に収まらない幅では縦に並べる。画面幅ごとに要素の座標を手直ししない。
 
 ## 最後に、フレームを実際にリサイズする
 
 - ズームや Scale ではなく、画面フレームの**幅・高さ**を変える。最小・標準・最大の幅と、低い画面高で、文字切れ・重なり・はみ出しを確認する。
 - 長い文言に替え、項目の数を増減する。読む順番が崩れず、スクロールの末尾や操作ボタンに届くか確認する。
-- **Figma側の合格条件**：複製した同じレイアウトをリサイズしても、意図した折り返し・余白・並びが保たれ、手動の位置調整がいらない。幅で構造を切り替える場合は、それぞれの見本と切り替え条件がある。
-- **実装側の合格条件**：同じ幅・短い画面高・長い文言で、プレビューまたは実機でも同じ振る舞いになる。端末の文字サイズ設定や実スクロールも対象なら確認する。Figmaだけ確認した場合は「デザイン確認済み・実装未検証」と区別する。
+- **合格条件**：複製した同じレイアウトをリサイズしても、意図した折り返し・余白・並びが保たれ、手動の位置調整がいらない。幅で構造を切り替える場合は、それぞれの見本と切り替え条件がある。
 
-参考：[Figma公式：Auto Layout](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)／[横・縦の流れと折り返し](https://help.figma.com/hc/en-us/articles/31289464393751-Use-the-horizontal-and-vertical-flows-in-auto-layout)／[Apple：SwiftUI Layout](https://developer.apple.com/documentation/SwiftUI/Layout)／[Android：Composeのレイアウトの基本](https://developer.android.com/develop/ui/compose/layouts/basics)／[Android：レイアウトコンテナ](https://developer.android.com/develop/ui/compose/layouts/containers)
+参考：[Figma公式：Auto Layout](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)／[横・縦の流れと折り返し](https://help.figma.com/hc/en-us/articles/31289464393751-Use-the-horizontal-and-vertical-flows-in-auto-layout)
