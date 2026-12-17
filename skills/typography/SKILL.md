@@ -16,10 +16,10 @@ description: Figmaで文字スタイルを選ぶ・追加する・命名する�
 
 ## 2. 命名と整理
 
-- アプリ共通のスタイルは、Figmaピッカーの既存構成に合わせてグループ化する。太さ別の構成なら `Typography/<太さ>/<役割>`（例：`Typography/Regular/Heading 1`、`Typography/Heavy/Body`）。
+- アプリ共通のスタイルは **役割 → 太さ** の順でグループ化する。命名は `Typography/<役割>/<太さ>`（例：`Typography/Heading 1/Regular`、`Typography/Body/Heavy`）。Figmaの一覧も役割ごとに並べ、その中で太さを見比べる。
 - 同じ用途のボタンでサイズ差が必要なら `Typography/Buttons/<サイズ>` のように、ボタンを独立したグループに置く。既存のサイズ名に揃え、ボタンごとに別スタイルを作らない。
-- 書体が異なるセットは区別する。既存に `SF Pro/Regular/Heading 1` のような書体別グループがあっても、Interのスタイルを機械的に置き換えない。
-- 旧名（`Heading`、`Body`、`Text/15/Regular` など）は、名前ではなく設定値と利用箇所で判断する。既存の参照を確認せずにリネーム・削除しない。
+- 書体が異なるセットは区別する。既存に `SF Pro/Heading 1/Regular` のような書体別グループがあっても、Interのスタイルを機械的に置き換えない。
+- 旧名（`Heading`、`Body`、`Text/15/Regular` など）は、名前ではなく設定値と利用箇所で判断する。命名を移行するときは参照先のスタイルを作り直さず、既存スタイルをリネームする。スタイルID・書体・サイズ・行高・字間を変えず、適用先の表示が変わらないことを確認する。
 
 ## 3. 見本と確認
 
@@ -31,8 +31,8 @@ description: Figmaで文字スタイルを選ぶ・追加する・命名する�
 
 | グループ | 既存スタイルの例 | サイズ / 行高 |
 | --- | --- | ---: |
-| 共通の見出し | `Typography/Regular/Heading 1` | 24 / 32 |
-| 共通の本文・強調 | `Typography/Heavy/Body` | 16 / 22 |
+| 共通の見出し | `Typography/Heading 1/Regular` | 24 / 32 |
+| 共通の本文・強調 | `Typography/Body/Heavy` | 16 / 22 |
 | ボタン | `Typography/Buttons/Large` | 18 / 24 |
 
 数値は既存デザインの例。他のプロジェクトで同じサイズを採用するルールではない。
