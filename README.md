@@ -1,1 +1,6 @@
 # figma-skills
+
+## Skills
+
+- [Semantic Color](skills/semantic-color/SKILL.md)：Figma Variablesの色の選択・追加・命名。
+- [Visual State Catalog](skills/visual-state-catalog/SKILL.md)：画面の表示パターンの洗い出しと、状態名だけのカードでの整理。
